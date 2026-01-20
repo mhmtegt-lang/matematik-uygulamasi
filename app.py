@@ -88,18 +88,18 @@ def home_page():
     c1, c2, c3 = st.columns(3)
     if c1.button("📝 Yoklama (Probe) Başlat"):
         st.session_state.page = "probe"
-        st.experimental_rerun()
+        st.rerun()
     if c2.button("🙈 Kapat-Kopyala-Karşılaştır"):
         st.session_state.page = "kkk"
         st.session_state.problems = generate_problem_set(st.session_state.mode)
         st.session_state.current_problem_index = 0
         st.session_state.kkk_step = 0
-        st.experimental_rerun()
+        st.rerun()
     if c3.button("🎧 Dinleyerek İşlem Yapma"):
         st.session_state.page = "diy"
         st.session_state.problems = generate_problem_set(st.session_state.mode)
         st.session_state.current_problem_index = 0
-        st.experimental_rerun()
+        st.rerun()
 
 def kkk_module():
     st.title("🙈 Kapat-Kopyala-Karşılaştır (KKK)")
@@ -109,7 +109,7 @@ def kkk_module():
         st.success("🎉 Oturum Tamamlandı! Harikasın!")
         if st.button("Ana Sayfaya Dön"):
             st.session_state.page = "home"
-            st.experimental_rerun()
+            st.rerun()
         return
 
     problem = st.session_state.problems[st.session_state.current_problem_index]
@@ -127,7 +127,7 @@ def kkk_module():
             st.write("➡️")
             if st.button("KAPAT (Katla)"):
                 st.session_state.kkk_step = 1
-                st.experimental_rerun()
+                st.rerun()
 
     # ADIM 2: KAPAT VE YAZ
     elif st.session_state.kkk_step == 1:
@@ -140,7 +140,7 @@ def kkk_module():
             if st.button("AÇ VE KONTROL ET"):
                 st.session_state.user_ans = user_input
                 st.session_state.kkk_step = 2
-                st.experimental_rerun()
+                st.rerun()
 
     # ADIM 3: KARŞILAŞTIR
     elif st.session_state.kkk_step == 2:
@@ -158,13 +158,13 @@ def kkk_module():
                 if st.button("Sonraki Soru"):
                     st.session_state.current_problem_index += 1
                     st.session_state.kkk_step = 0
-                    st.experimental_rerun()
+                    st.rerun()
             else:
                 st.error("❌ YANLIŞ")
                 st.write("Üzerini çiz ve baştan başla.")
                 if st.button("Başa Dön (Düzeltme)"):
                     st.session_state.kkk_step = 0 # Hata düzeltme: En başa dön
-                    st.experimental_rerun()
+                    st.rerun()
 
 def diy_module():
     st.title("🎧 Dinleyerek İşlem Yapma (DİY)")
@@ -176,7 +176,7 @@ def diy_module():
         st.success("🎉 Oturum Tamamlandı! Harikasın!")
         if st.button("Ana Sayfaya Dön"):
             st.session_state.page = "home"
-            st.experimental_rerun()
+            st.rerun()
         return
 
     problem = st.session_state.problems[st.session_state.current_problem_index]
@@ -197,7 +197,7 @@ def diy_module():
         if not st.session_state.diy_timer_start:
             if st.button("▶️ Ses Kaydını Başlat"):
                 st.session_state.diy_timer_start = True
-                st.experimental_rerun()
+                st.rerun()
         
         else:
             # Bekleme Süresi Mantığı
@@ -224,7 +224,7 @@ def diy_module():
                         st.session_state.current_problem_index += 1
                         st.session_state.diy_timer_start = False
                         time.sleep(1)
-                        st.experimental_rerun()
+                        st.rerun()
                     else:
                         st.error("Yanlış. Duyduğun cevabı yaz.")
 
@@ -244,7 +244,7 @@ def probe_module():
             st.session_state.start_time = time.time()
             # 36 Soru oluştur
             st.session_state.probe_problems = generate_problem_set("müdahale", 36)
-            st.experimental_rerun()
+            st.rerun()
     
     else:
         elapsed = time.time() - st.session_state.start_time
@@ -255,7 +255,7 @@ def probe_module():
             st.session_state.probe_started = False
             # Burada puanlama mantığı eklenebilir
             if st.button("Yeni Test"):
-                st.experimental_rerun()
+                st.rerun()
         else:
             st.metric("Kalan Süre", f"{int(remaining)} sn")
             
